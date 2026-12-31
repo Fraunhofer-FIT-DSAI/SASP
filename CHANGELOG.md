@@ -27,3 +27,11 @@
 - Install new libraries via pip `pip install -r requirements.txt`
 - Run `python SASP/manage.py migrate`
 - Run `python SASP/manage.py make_default_user`
+
+## Unreleased
+### Security:
+- The Django secret key is no longer stored in the repository. It is read from the environment variable `SASP_SECRET_KEY` or from `secret_key` in the section `[Django]` of `SASP/config/keys.ini`. If neither provides a key, a random key is created in `SASP/config/secret_key.txt` on the first start
+- The key that was part of earlier versions is public and must not be used in any installation
+### Update Instructions:
+- No step is required. After the update the installation uses its own key, so all users have to log in again once
+- Installations that are reachable by others should be updated and restarted, so that the published key is no longer in use

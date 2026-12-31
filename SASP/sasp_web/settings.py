@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/4.1/ref/settings/
 
 from pathlib import Path
 from sasp.knowledge import KnowledgeBase
+from sasp_web.secret_key import load_secret_key
 import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -22,7 +23,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-rbmyaZd-rw2SiyKSL6i0S13qtvS4q-Mu2exmCI-pRrQbhx1o'
+# The key is not part of the repository. It is read from the environment
+# variable SASP_SECRET_KEY or from config/keys.ini. If neither provides a key,
+# a random key is created in config/secret_key.txt on the first start.
+# See sasp_web/secret_key.py.
+SECRET_KEY = load_secret_key(BASE_DIR / 'config')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True

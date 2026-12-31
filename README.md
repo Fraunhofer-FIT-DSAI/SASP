@@ -86,6 +86,19 @@ The program was developed to use SSO solution Keycloak for user management. For 
 | __Kafka__ | `ssl_key_pwd` | Password for the Kafka client key | Yes | - |
 | __Keycloak__ | `client_secret` | Secret token for connected Keycloak instance | No | - |
 | __Hive__ | `hive_api_key` | API key for the Hive instance | Yes | - |
+| __Django__ | `secret_key` | Secret key of this installation, used by Django to sign session data | Yes | At least 50 characters. See the note below |
+
+##### Secret key
+The secret key is not part of the repository. SASP takes it from the first of these places that provides one:
+1. the environment variable `SASP_SECRET_KEY`,
+2. `secret_key` in the section `[Django]` of `keys.ini`,
+3. the file `SASP/config/secret_key.txt`. If the file does not exist, SASP creates it with a random key on the first start.
+
+No step is needed for a local installation. To set a key yourself, create one with
+```sh
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+```
+Keep the key and the file `secret_key.txt` private and do not commit them.
 
 ### Automatic Setup
 1.  Install all the prerequisites from the previous chapter

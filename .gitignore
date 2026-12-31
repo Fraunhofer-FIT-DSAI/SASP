@@ -8,6 +8,7 @@ SASP/db.sqlite3
 SASP/sasp/wikitext/*
 SASP/config/config.ini
 SASP/config/keys.ini
+SASP/config/secret_key.txt
 SASP/sasp/wiki_forms/cache.json
 SASP/sasp/live_trying_things.ipynb
 SASP/sasp/sharing_kafka/kafka_experiments.py
